@@ -4,14 +4,13 @@ public:
         if(s.size()==0) return 0;
        int l=0;
        int Max=1;
-       unordered_map<char,int> m;
+       vector<char> m(256,0);
        for(int r=0;r<s.size();r++){
-           while(m.find(s[r])!=m.end()){
+            m[s[r]]++;
+           while(m[s[r]]>1){
             m[s[l]]--;
-            if(m[s[l]]==0) m.erase(s[l]);
             l++;
            }
-           m[s[r]]++;
            Max=max(Max,r-l+1);
        }
        return Max;
